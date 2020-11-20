@@ -1,1 +1,7 @@
-Welcome to the 3h-math wiki!
+# API Reference
+
+- [Common](Common)
+- [Matrix](Matrix)
+- [Random](Random)
+- [Utils](Utils)
+- [Vector](Vector)
