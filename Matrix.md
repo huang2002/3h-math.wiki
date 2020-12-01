@@ -82,6 +82,12 @@ namespace Matrix {
     export const det: (matrix: Matrix) => number;
 
     /**
+     * Get the reduced row echelon form of the given matrix
+     * (using Gauss-Jordan elimination)
+     */
+    export const RREF: (source: Matrix, output?: Matrix | undefined) => Matrix;
+
+    /**
      * Returns the inverse matrix of the source matrix
      * (returns `null` if the inverse matrix doesn't exist)
      */
