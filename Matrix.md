@@ -31,6 +31,16 @@ namespace Matrix {
     export const clone: (source: Matrix, output?: Matrix | null | undefined) => Matrix;
 
     /**
+     * Stack the given matrices vertically
+     */
+    export const vstack: (matrices: Matrix[], output?: Matrix | undefined) => Matrix;
+
+    /**
+     * Stack the given matrices horizontally
+     */
+    export const hstack: (matrices: Matrix[], output?: Matrix | undefined) => Matrix;
+
+    /**
      * Returns the dimensions of the given matrix
      */
     export const sizeOf: (matrix: Matrix, output?: Vector2 | null | undefined) => Vector2;
@@ -70,6 +80,12 @@ namespace Matrix {
      * (element-wise addition)
      */
     export const sum: (matrices: Matrix[], output?: Matrix | null | undefined) => Matrix;
+
+    /**
+     * Returns the substraction of the given matrices
+     * (element-wise substraction; `result = m0 - m1 - m2 - ...`)
+     */
+    export const substraction: (matrices: Matrix[], output?: Matrix | null | undefined) => Matrix;
 
     /**
      * Returns the transpose of the source matrix

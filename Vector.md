@@ -68,6 +68,12 @@ namespace Vector {
     export const sum: (vectors: Vector[], output?: Vector | null | undefined) => Vector;
 
     /**
+     * Returns the substraction of the given vectors
+     * (`result = v0 - v1 - v2 - ...`)
+     */
+    export const substraction: (vectors: Vector[], output?: Vector | null | undefined) => Vector;
+
+    /**
      * Returns the dot product of the given vectors
      */
     export const dot: (v1: Vector, v2: Vector) => number;
@@ -75,6 +81,6 @@ namespace Vector {
     /**
      * Returns the cross product of the given vectors
      */
-    export const cross: (v1: Vector, v2: Vector, output?: Vector | undefined) => number | Vector;
+    export const cross: (v1: Vector, v2: Vector, output?: Vector3 | undefined) => number | Vector3;
 }
 ```
