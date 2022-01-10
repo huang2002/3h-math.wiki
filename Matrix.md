@@ -1,117 +1,133 @@
 # Matrix
 
 ```ts
+/**
+ * Type of matrices.
+ */
 type Matrix = number[][];
 
+/**
+ * Matrix-related APIs.
+ */
 namespace Matrix {
 
+    /**
+     * Type of matrix element initializers.
+     */
     type MatrixInitializer = (i: number, j: number) => number;
 
     /**
-     * Create a matrix of `m` rows and `n` columns
-     * initialized by provided initializer
-     * (or filled with zero)
+     * Create a matrix with specific rows and columns
+     * and initialize it using the given initializer.
+     * (Default initializer: `0`.)
      */
-    export const init: (m: number, n: number, initializer?: number | MatrixInitializer) => number[][];
+    const init: (rows: number, columns: number, initializer?: number | MatrixInitializer) => Matrix;
 
     /**
-     * Fill the given matrix with provided value
-     * @returns the given matrix itself
+     * Fill the given matrix with specific value.
+     * @returns The given matrix itself.
      */
-    export const fill: (matrix: Matrix, value: number) => Matrix;
+    const fill: <T extends Matrix>(matrix: T, value: number) => T;
 
     /**
-     * Create an identity matrix of the given dimension
+     * Create an identity matrix of specific dimension.
      */
-    export const identity: (dimension: number, output?: Matrix | null | undefined) => Matrix;
+    const identity: (dimension: number, output?: Matrix | null | undefined) => Matrix;
 
     /**
-     * Clone the source matrix
+     * Clone the source matrix.
      */
-    export const clone: (source: Matrix, output?: Matrix | null | undefined) => Matrix;
+    const clone: <OutputType extends Matrix = Matrix>(source: Matrix, output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Stack the given matrices vertically
+     * Stack the given matrices vertically.
      */
-    export const vstack: (matrices: Matrix[], output?: Matrix | undefined) => Matrix;
+    const vstack: <OutputType extends Matrix = Matrix>(matrices: Matrix[], output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Stack the given matrices horizontally
+     * Stack the given matrices horizontally.
      */
-    export const hstack: (matrices: Matrix[], output?: Matrix | undefined) => Matrix;
+    const hstack: <OutputType extends Matrix = Matrix>(matrices: Matrix[], output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the dimensions of the given matrix
+     * Returns the dimensions of the given matrix.
      */
-    export const sizeOf: (matrix: Matrix, output?: Vector2 | null | undefined) => Vector2;
-
-    export type ForEachCallback = (element: number, i: number, j: number, matrix: Matrix) => void;
+    const sizeOf: <OutputType extends Vector2 = Vector2>(matrix: Matrix, output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Iterates each component of the given matrix
+     * Type of callbacks for `Matrix.forEach`.
      */
-    export const forEach: (matrix: Matrix, callback: ForEachCallback) => void;
-
-    export type MapCallback = (element: number, i: number, j: number, matrix: Matrix) => number;
+    type ForEachCallback<SourceType extends Matrix> = (element: number, rowIndex: number, columnIndex: number, matrix: SourceType) => void;
 
     /**
-     * Map the source matrix into a new one
+     * Iterate each element of the given matrix.
      */
-    export const map: (source: Matrix, callback: MapCallback, output?: Matrix | null | undefined) => Matrix;
+    const forEach: <SourceType extends Matrix>(matrix: SourceType, callback: ForEachCallback<SourceType>) => void;
 
     /**
-     * Returns the source matrix multiplied
-     * by the given multiplier(scalar)
+     * Type of callbacks for `Matrix.map`.
      */
-    export const multiply: (source: Matrix, multiplier: number, output?: Matrix | null | undefined) => Matrix;
+    type MapCallback<SourceType extends Matrix> = (element: number, rowIndex: number, columnIndex: number, matrix: SourceType) => number;
 
     /**
-     * Returns the source matrix added the given scalar
+     * Map the source matrix into a new one.
      */
-    export const plus: (source: Matrix, addition: number, output?: Matrix | null | undefined) => Matrix;
+    const map: <SourceType extends Matrix, OutputType extends Matrix = Matrix>(source: SourceType, callback: MapCallback<SourceType>, output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the matrix multiplication result of `m1 * m2`
+     * Returns the result of the source matrix
+     * multiplies the given scalar. (element-wise)
      */
-    export const matmul: (m1: Matrix, m2: Matrix, output?: Matrix | null | undefined) => Matrix;
+    const multiply: <OutputType extends Matrix = Matrix>(source: Matrix, multiplier: number, output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the sum of the given matrices
+     * Returns the result of the source matrix
+     * adds the given scalar. (element-wise)
+     */
+    const plus: <OutputType extends Matrix = Matrix>(source: Matrix, addition: number, output?: OutputType | null | undefined) => OutputType;
+
+    /**
+     * Returns the matrix multiplication result of `m1 * m2`.
+     */
+    const matmul: <OutputType extends Matrix = Matrix>(m1: Matrix, m2: Matrix, output?: OutputType | null | undefined) => OutputType;
+
+    /**
+     * Returns the sum of the given matrices.
      * (element-wise addition)
      */
-    export const sum: (matrices: Matrix[], output?: Matrix | null | undefined) => Matrix;
+    const sum: <OutputType extends Matrix = Matrix>(matrices: Matrix[], output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the substraction of the given matrices
+     * Returns the substraction of the given matrices.
      * (element-wise substraction; `result = m0 - m1 - m2 - ...`)
      */
-    export const substraction: (matrices: Matrix[], output?: Matrix | null | undefined) => Matrix;
+    const substraction: <OutputType extends Matrix = Matrix>(matrices: Matrix[], output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the transpose of the source matrix
+     * Returns the transpose of the source matrix.
      */
-    export const transpose: (source: Matrix, output?: Matrix | null | undefined) => Matrix;
+    const transpose: <OutputType extends Matrix = Matrix>(source: Matrix, output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the result of the corresponding determinant of the matrix
+     * Returns the result of determinant of the given matrix.
      */
-    export const det: (matrix: Matrix) => number;
+    const det: (matrix: Matrix) => number;
 
     /**
-     * Get the reduced row echelon form of the given matrix
+     * Get the reduced row echelon form of the given matrix.
      * (using Gauss-Jordan elimination)
      */
-    export const RREF: (source: Matrix, output?: Matrix | undefined) => Matrix;
+    const RREF: <OutputType extends Matrix = Matrix>(source: Matrix, output?: OutputType | null | undefined) => OutputType;
 
     /**
-     * Returns the inverse matrix of the source matrix
-     * (returns `null` if the inverse matrix doesn't exist)
+     * Returns the inverse of the source matrix.
+     * (Returns `null` if the inverse matrix doesn't exist.)
      */
-    export const inv: (source: Matrix, output?: Matrix | undefined) => Matrix | null;
+    const inv: <OutputType extends Matrix = Matrix>(source: Matrix, output?: OutputType | null | undefined) => OutputType | null;
 
     /**
-     * Get the diagonal of the given matrix
+     * Get the diagonal of the given matrix.
      */
-    export const diag: (matrix: Matrix, output?: Vector | undefined) => any[];
+    const diag: <OutputType extends Vector = Vector>(matrix: Matrix, output?: OutputType | null | undefined) => OutputType;
 }
 ```

@@ -1,58 +1,73 @@
 # Random
 
 ```ts
+/**
+ * Randomization-related APIs.
+ */
 namespace Random {
 
+    /**
+     * Class of randomizers.
+     */
     class Randomizer {
 
         /**
-         * @param seed randomization seed (default: `Date.now()`)
+         * Constructor of {@link Randomizer}.
+         * (Default seed: `Date.now()`)
          */
         constructor(seed?: number);
 
         /**
-         * Randomization parameters
+         * Randomization parameter `m`.
          */
         m: number;
+
+        /**
+         * Randomization parameter `p`.
+         */
         p: number;
+
+        /**
+         * Randomization parameter `q`.
+         */
         q: number;
 
         /**
-         * Current random value
+         * Current value.
          */
         x: number;
 
         /**
-         * Get next random value and save it in `this.x`
+         * Get next random value and save it in `this.x`.
          * (This is usually used internally and the utility
-         * methods declared below may be more useful)
+         * methods declared below may be more useful.)
          */
-        next: () => number;
+        next(): number;
 
         /**
-         * Get a random float number in [min, max)
+         * Get a random float number in range [min, max).
          */
-        float: (min: number, max: number) => number;
+        float(min: number, max: number): number;
 
         /**
-         * Get a random integer in [min, max)
+         * Get a random integer in range [min, max).
          */
-        integer: (min: number, max: number) => number;
+        integer(min: number, max: number): number;
 
         /**
-         * Get a random boolean value
+         * Get a random boolean value.
          */
-        boolean: () => boolean;
+        boolean(): boolean;
 
         /**
-         * Get a random string (consisting of 0-9, a-z and A-Z)
+         * Get a random string. (consisting of 0-9, a-z and A-Z)
          */
-        string: () => string;
+        string(): string;
 
         /**
-         * Get a random element from the given array(`choices`)
+         * Get a random element from the given array.
          */
-        choice: <T>(choices: T[]) => T;
+        choice<T>(choices: T[]): T;
     }
 }
 ```
